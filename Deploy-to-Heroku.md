@@ -1,4 +1,4 @@
-The following documents how to setup and deploy uptime to (Heroku)[https://www.heroku.com/‎].  Some of these steps could be combined but are separated for clarity.
+The following documents how to setup and deploy uptime to [Heroku](https://www.heroku.com).  Some of these steps could be combined but are separated for clarity.
 
 Create Heroku App
 
