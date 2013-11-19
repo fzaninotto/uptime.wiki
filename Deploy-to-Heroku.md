@@ -43,7 +43,7 @@ Set the environment for node-config
 $ heroku config:add NODE_ENV=demo
 ```
 
-Create the config/demo.js file.  A .js file is used instead of a .yaml file so environment variables can be used.  Remember, yhe name of this file needs to correspond to the name of the environment set in the previous step!
+Create the config/demo.js file.  A .js file is used instead of a .yaml file so environment variables can be used.  Remember, the name of this file needs to correspond to the name of the environment set in the previous step!
 
 ```
 // demo.js
