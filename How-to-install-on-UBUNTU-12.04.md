@@ -121,4 +121,8 @@ exit 0
 
 ### Restart supervisord
 
-    sudo service supervisord restar
+    sudo service supervisord restart
+
+### Manage node-uptime
+
+    sudo supervisorctl start|stop|restart node-web
