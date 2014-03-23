@@ -9,6 +9,7 @@ https://github.com/fzaninotto/uptime/
     ./configure --prefix=/usr && make && make install
 
 IF YOU NEED TO UNINSTALL NODE
+
     sudo make uninstall
 
 ### Download and install current version of node-uptime
@@ -16,28 +17,30 @@ IF YOU NEED TO UNINSTALL NODE
     cd /opt
     git clone https://github.com/fzaninotto/uptime.git node-uptime
     cd node-uptime
-    npm install
+    sudo npm install
     
 ### Configure MongoDB access for node-uptime
 
     cd /opt/node-uptime
-    nano config/default.yaml
-    
+    sudo nano config/default.yaml
+
+```yaml
     mongodb:
     server:   localhost
     database: uptime
     user:     username
     password:    passsword
     connectionString: mongodb://localhost/uptime
+```
     
 
 ### Install MongoDB
 http://docs.mongodb.org/manual/tutorial/install-mongodb-on-ubuntu/
 
-    sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
-    echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
-    sudo apt-get update
-    apt-get install mongodb-10gen
+    sudo sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
+    sudo echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
+    sudo sudo apt-get update
+    sudo apt-get install mongodb-10gen
 
 ### Creare a  mongodb admin user = if you plan to use auth
 http://docs.mongodb.org/manual/tutorial/add-user-administrator/
@@ -48,13 +51,13 @@ http://docs.mongodb.org/manual/tutorial/add-user-administrator/
 
 ### Install supervisord to autostart as a service node-uptime
 
-    apt-get -yq install python-setuptools
-    easy_install supervisor
-    echo_supervisord_conf > /etc/supervisord.conf
+    sudo apt-get -yq install python-setuptools
+    sudo easy_install supervisor
+    sudo echo_supervisord_conf > /etc/supervisord.conf
 
 ### Edit supervisord config and add node-uptime (add this to bottom of file)
 
-    nano /etc/supervisord.conf
+    sudo nano /etc/supervisord.conf
 
     [program:node-uptime]
     command=node app.js
@@ -68,9 +71,10 @@ http://docs.mongodb.org/manual/tutorial/add-user-administrator/
 
 ### Create a supervisord deamon, add this to /etc/init.d/supervisord
 
-    nano /etc/init.d/supervisord
+    sudo nano /etc/init.d/supervisord
 
-`#! /bin/bash -e
+```bash
+#! /bin/bash -e
 
 SUPERVISORD=/usr/local/bin/supervisord
 PIDFILE=/tmp/supervisord.pid
@@ -107,4 +111,14 @@ case "$1" in
     exit 1
 esac
 
-exit 0`
+exit 0
+```
+
+### Make the supervisord daemon execute magically
+
+    sudo chmod +x /etc/init.d/supervisord
+    sudo update-rc.d supervisord defaults
+
+### Restart supervisord
+
+    sudo service supervisord restar
