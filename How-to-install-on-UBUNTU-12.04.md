@@ -125,4 +125,4 @@ exit 0
 
 ### Manage node-uptime
 
-    sudo supervisorctl start|stop|restart node-web
+    sudo supervisorctl start|stop|restart node-uptime
