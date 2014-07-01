@@ -24,17 +24,19 @@ Add PaperTrail (Optional, but very handy for debugging)
 $ heroku addons:add papertrail
 ```
 
-Heroku creates the environment variable, MONGODB_URI but we are still forced to provide a username and password (see bootstrap.js).  Set your config variables.
+Heroku creates the environment variable, MONGODB_URI but we are still forced to provide a username and password (see bootstrap.js).  Set your config variables. Mileage seems to improve if the URI is fully deconstructed.
 
 ```
 $ heroku config
 === heroku-uptime Config Vars
-MONGOLAB_URI:         mongodb://YourAwesomeUsername:YourAwesomePassword@subdomain.mongolab.com:51368/YourAwesomeUsername
+MONGOLAB_URI:         mongodb://YourAwesomeUsername:YourAwesomePassword@<subdomain.mongolab.com>:<port>/YourAwesomeDatabaseName
 
 $ heroku config:add MONGOLAB_USERNAME=YourAwesomeUsername MONGOLAB_PASSWORD=YourAwesomePassword
 Setting config vars and restarting uptime-demo... done, v2
 MONGOLAB_USERNAME: YourAwesomeUsername
 MONGOLAB_PASSWORD: YourAwesomePassword
+MONGOLAB_DATABASE: YourAwesomeDatabaseName
+MONGOLAB_SERVER: <subdomain.mongolab.com>:<port>
 ```
 
 Set the environment for node-config
@@ -52,7 +54,8 @@ module.exports = {
   mongodb: {
     user:     process.env.MONGOLAB_USERNAME,
     password: process.env.MONGOLAB_PASSWORD,
-    connectionString: process.env.MONGOLAB_URI
+    database: process.env.MONGOLAB_DATABASE,
+    server:   process.env.MONGOLAB_SERVER
   },
   monitor: {
         apiUrl: process.env.UPTIME_API_URL  
@@ -60,6 +63,18 @@ module.exports = {
   verbose: false
 }
 ```
+
+Add the new config file to git
+
+````
+git add config/demo.js
+````
+
+And commit
+
+````
+git commit -m "Initial config"
+````
 
 Push your repo to Heroku
 
