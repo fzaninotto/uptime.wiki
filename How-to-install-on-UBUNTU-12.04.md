@@ -1,16 +1,23 @@
 ## How to install NODE.JS + node-uptime + MONGODB on UBUNTU 12.04 LTS
 https://github.com/fzaninotto/uptime/
 
+### Install build-essentials and update gcc to latest version(as of this writing gcc-6 is latest)
+
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+    sudo apt-get update
+    sudo apt-get install gcc-6 g++-6
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 40 --slave /usr/bin/g++ g++ /usr/bin/g++-6
+    sudo update-alternatives --config gcc(Choose gcc-6 version row number)
+        
+
 ### Install a current version of NODE.JS
 
-    wget http://nodejs.org/dist/v0.10.26/node-v0.10.26.tar.gz
-    tar xzf node-v0.10.26.tar.gz
-    cd node-v0.10.26
-    ./configure --prefix=/usr && make && make install
-
-IF YOU NEED TO UNINSTALL NODE
-
-    sudo make uninstall
+    
+    wget https://nodejs.org/dist/v4.2.1/node-v4.2.1-linux-x64.tar.gz
+    cd /usr/local
+    tar --strip-components 1 -xzf /usr/save/node-v4.2.1-linux-x64.tar.gz
+    node -v
+    npm -v
 
 ### Download and install current version of node-uptime
 
